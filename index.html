@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PrepPilot - Interview Readiness Workspace</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Workspace">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <nav class="rail-nav" aria-label="Primary">
+          <a href="#source" class="rail-link active" title="Source">S</a>
+          <a href="#analysis" class="rail-link" title="Analysis">A</a>
+          <a href="#practice" class="rail-link" title="Practice">P</a>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PrepPilot</p>
+            <h1>Interview readiness workspace</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button" id="loadSample" type="button">Load Sample</button>
+            <button class="primary-button" id="analyzeTop" type="button">Analyze JD</button>
+          </div>
+        </header>
+
+        <section class="layout-grid">
+          <section class="source-pane surface" id="source" aria-labelledby="sourceTitle">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Source</p>
+                <h2 id="sourceTitle">Paste the job description</h2>
+              </div>
+              <span class="status-pill" id="wordCount">0 words</span>
+            </div>
+            <textarea
+              id="jobInput"
+              spellcheck="true"
+              placeholder="Paste a job post here. Include responsibilities, requirements, tech stack, seniority, and interview notes if available."
+            ></textarea>
+            <div class="input-actions">
+              <button class="primary-button" id="analyzeButton" type="button">Analyze Requirements</button>
+              <button class="ghost-button" id="clearButton" type="button">Clear</button>
+            </div>
+            <p class="microcopy">All analysis runs locally in your browser for this prototype.</p>
+          </section>
+
+          <section class="insight-pane" id="analysis" aria-labelledby="analysisTitle">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Analysis</p>
+                <h2 id="analysisTitle">Requirement breakdown</h2>
+              </div>
+              <div class="score-ring" id="fitScore" aria-label="Estimated fit score">--</div>
+            </div>
+
+            <div class="dimension-strip" id="dimensionStrip"></div>
+
+            <div class="analysis-columns">
+              <section class="surface requirements-panel">
+                <div class="panel-head">
+                  <h3>Requirement dimensions</h3>
+                  <span id="dimensionCount">0 found</span>
+                </div>
+                <div id="requirementsList" class="requirements-list empty-state">
+                  Paste a job description and run analysis to see role dimensions.
+                </div>
+              </section>
+
+              <section class="surface keyword-panel">
+                <div class="panel-head">
+                  <h3>Keywords</h3>
+                  <span id="keywordCount">0 terms</span>
+                </div>
+                <div id="keywordCloud" class="keyword-cloud empty-state">
+                  Keywords will appear here after analysis.
+                </div>
+              </section>
+            </div>
+
+            <section class="surface prep-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Generated preparation set</h3>
+                  <p>Interview, written test, and scenario prompts based on the job post.</p>
+                </div>
+                <button class="ghost-button" id="regenerateButton" type="button">Regenerate</button>
+              </div>
+              <div class="tabs" role="tablist" aria-label="Preparation question types">
+                <button class="tab active" type="button" data-tab="interview">Interview</button>
+                <button class="tab" type="button" data-tab="written">Written</button>
+                <button class="tab" type="button" data-tab="scenario">Scenario</button>
+              </div>
+              <ol id="questionList" class="question-list empty-state">
+                Generated questions will appear after analysis.
+              </ol>
+            </section>
+          </section>
+
+          <section class="practice-pane surface" id="practice" aria-labelledby="practiceTitle">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Simulator</p>
+                <h2 id="practiceTitle">Mock interview and test</h2>
+              </div>
+              <span class="status-pill" id="practiceMode">Interview</span>
+            </div>
+
+            <div class="simulator-toolbar">
+              <button class="mode-button active" type="button" data-mode="interview">Interview</button>
+              <button class="mode-button" type="button" data-mode="written">Written</button>
+            </div>
+
+            <div class="prompt-stage">
+              <p class="prompt-label">Current prompt</p>
+              <h3 id="currentPrompt">Run an analysis to start a simulation.</h3>
+              <div class="prompt-meta">
+                <span id="promptIndex">0 / 0</span>
+                <span id="targetKeywords">No target terms yet</span>
+              </div>
+            </div>
+
+            <textarea
+              id="answerInput"
+              class="answer-box"
+              spellcheck="true"
+              placeholder="Type your answer here. Aim for clear structure, evidence, tradeoffs, and terms from the role."
+            ></textarea>
+
+            <div class="practice-actions">
+              <button class="primary-button" id="scoreAnswer" type="button">Evaluate Answer</button>
+              <button class="ghost-button" id="nextPrompt" type="button">Next Prompt</button>
+            </div>
+
+            <div class="evaluation" id="evaluation">
+              <div class="eval-score">
+                <span id="answerScore">--</span>
+                <small>answer score</small>
+              </div>
+              <div class="eval-copy">
+                <h3>Readiness feedback</h3>
+                <p id="feedbackText">Answer feedback will appear here after evaluation.</p>
+              </div>
+            </div>
+
+            <div class="rubric">
+              <div>
+                <span>Keyword coverage</span>
+                <progress id="coverageBar" value="0" max="100"></progress>
+              </div>
+              <div>
+                <span>Structure</span>
+                <progress id="structureBar" value="0" max="100"></progress>
+              </div>
+              <div>
+                <span>Evidence</span>
+                <progress id="evidenceBar" value="0" max="100"></progress>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
